@@ -3,7 +3,7 @@ import TopBar from "@/components/layout/TopBar";
 import CircleCard from "@/components/features/CircleCard";
 import { MOCK_CIRCLES, CIRCLE_TYPE_COLORS } from "@/constants/mockData";
 import { Search, Plus } from "lucide-react";
-import { useUser } from "@/contexts/UserContext";
+import { useUser } from "@/contexts/userCore";
 
 const CIRCLE_TYPES = [
   { id: "all", label: "All", labelbn: "সব" },

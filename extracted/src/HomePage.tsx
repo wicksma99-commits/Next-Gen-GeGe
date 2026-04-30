@@ -7,7 +7,7 @@ import { MOCK_POSTS, MOCK_CIRCLES, MOCK_USER } from "@/constants/mockData";
 import { useNavigate } from "react-router-dom";
 import heroBanner from "@/assets/hero-banner.jpg";
 import { formatNumber } from "@/lib/utils";
-import { useUser } from "@/contexts/UserContext";
+import { useUser } from "@/contexts/userCore";
 
 const FEED_TABS = [
   { id: "all", label: "All", labelbn: "সব" },

@@ -4,7 +4,7 @@ import type { Circle } from "@/types";
 import { cn, formatNumber } from "@/lib/utils";
 import { CIRCLE_TYPE_COLORS } from "@/constants/mockData";
 import { useNavigate } from "react-router-dom";
-import { useUser } from "@/contexts/UserContext";
+import { useUser } from "@/contexts/userCore";
 import { useNotifications } from "@/contexts/notificationsCore";
 
 interface CircleCardProps {

@@ -3,7 +3,7 @@ import { Search, MapPin, Users, MessageCircle, UserPlus, UserCheck } from "lucid
 import TopBar from "@/components/layout/TopBar";
 import { MOCK_USERS, MOCK_USER } from "@/constants/mockData";
 import { useNavigate } from "react-router-dom";
-import { useUser } from "@/contexts/UserContext";
+import { useUser } from "@/contexts/userCore";
 import { toast } from "sonner";
 
 const DEPARTMENTS = [
