@@ -1,0 +1,708 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* === Brand & Accent HSL Values === */
+    --brand: 222 70% 27%;
+    /* #1a3a7a */
+    --brand-light: 222 50% 40%;
+    /* #2d5aa8 */
+    --brand-dark: 222 70% 20%;
+    /* #142d61 */
+    --brand-muted: 222 50% 92%;
+    /* #dce8ff */
+
+    --accent: 24 95% 53%;
+    /* #f97316 */
+    --accent-light: 24 95% 60%;
+    /* #fb923c */
+    --accent-dark: 24 90% 47%;
+    /* #ea6c0a */
+    --accent-muted: 24 100% 95%;
+    /* #fff7ed */
+
+    --heading: 222 55% 23%;
+    /* #1a2f5e */
+
+    /* === Semantic Colors === */
+    --success: 160 84% 39%;
+    /* #059669 */
+    --success-light: 160 70% 45%;
+    --success-muted: 160 60% 92%;
+
+    --danger: 0 72% 51%;
+    /* #dc2626 */
+    --danger-light: 0 70% 60%;
+    --danger-muted: 0 70% 96%;
+
+    --warning: 38 92% 50%;
+    /* #f59e0b */
+    --warning-light: 38 90% 55%;
+    --warning-muted: 38 90% 94%;
+
+    --info: 213 94% 58%;
+    /* #3b82f6 */
+    --info-light: 213 90% 65%;
+    --info-muted: 213 80% 94%;
+
+    /* === Sidebar Colors === */
+    --sidebar: 222 35% 97%;
+    --sidebar-foreground: 222 40% 10%;
+    --sidebar-ring: 222 70% 27%;
+    --sidebar-border: 220 20% 85%;
+    --sidebar-accent: 222 50% 92%;
+    --sidebar-accent-foreground: 222 70% 27%;
+
+    /* === shadcn/ui Theme Variables === */
+    --background: 220 30% 97%;
+    --foreground: 220 40% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 40% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 40% 10%;
+    --primary: 222 70% 27%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 24 95% 53%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 20% 92%;
+    --muted-foreground: 220 15% 46%;
+    --accent-hsl: 24 95% 53%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 222 70% 27%;
+    --radius: 0.75rem;
+    /* === Data-driven cover color RGB variables === */
+    /* Used by components to render cover colors using rgb(var(--c-...-rgb) / <alpha>) */
+    --c-brand-rgb: 26 58 122;
+    /* #1a3a7a */
+    --c-violet-600-rgb: 124 58 237;
+    /* #7c3aed */
+    --c-success-rgb: 5 150 105;
+    /* #059669 */
+    --c-emerald-500-rgb: 16 185 129;
+    /* #10b981 */
+    --c-danger-rgb: 220 38 38;
+    /* #dc2626 */
+    --c-cyan-600-rgb: 8 145 178;
+    /* #0891b2 */
+    --c-cyan-400-rgb: 6 182 212;
+    /* #06b6d4 */
+    --c-amber-700-rgb: 180 83 9;
+    /* #b45309 */
+    --c-amber-600-rgb: 217 119 6;
+    /* #d97706 */
+    --c-pink-600-rgb: 219 39 119;
+    /* #db2777 */
+    --c-pink-500-rgb: 236 72 153;
+    /* #ec4899 */
+    --c-indigo-600-rgb: 67 56 202;
+    /* #4338ca */
+    --c-indigo-400-rgb: 99 102 241;
+    /* #6366f1 */
+    --c-accent-rgb: 249 115 22;
+    /* #f97316 */
+    --c-red-500-rgb: 239 68 68;
+    /* #ef4444 */
+  }
+
+  .dark {
+    /* === Sidebar Colors for Dark Mode === */
+    --sidebar: 222 25% 10%;
+    --sidebar-foreground: 222 20% 92%;
+    --sidebar-ring: 222 70% 45%;
+    --sidebar-border: 222 20% 18%;
+    --sidebar-accent: 222 30% 18%;
+    --sidebar-accent-foreground: 222 20% 92%;
+  }
+
+  .dark {
+    /* === shadcn/ui Dark Theme Variables === */
+    --background: 220 30% 7%;
+    --foreground: 220 20% 92%;
+    --card: 220 25% 10%;
+    --card-foreground: 220 20% 92%;
+    --popover: 220 25% 10%;
+    --popover-foreground: 220 20% 92%;
+    --primary: 222 70% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 24 95% 53%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 20% 18%;
+    --muted-foreground: 220 15% 60%;
+    --accent-hsl: 24 95% 53%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 222 70% 45%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+
+  /* === Cards === */
+  .gege-card {
+    @apply bg-white rounded-2xl border border-border shadow-sm transition-shadow duration-200 dark:bg-card;
+    /* subtle brand-tinted border for depth */
+    border-color: rgba(26, 58, 122, 0.06);
+  }
+
+  .gege-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 40px -18px rgba(26, 58, 122, 0.15);
+  }
+
+  .gege-card-lg {
+    @apply bg-white rounded-2xl border border-border shadow-card hover:shadow-card-hover transition-all duration-200 dark:bg-card;
+  }
+
+  .gege-card-hover {
+    @apply bg-white rounded-2xl border border-border shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 dark:bg-card;
+  }
+
+  .gege-card-interactive {
+    @apply bg-white rounded-2xl border border-border shadow-sm hover:shadow-card hover:bg-brand-50/30 active:scale-95 transition-all duration-150 dark:bg-card dark:hover:bg-brand-900/20 cursor-pointer;
+  }
+
+  /* === Buttons === */
+  .gege-btn-primary {
+    /* switch to a brand gradient that follows the logo hue for a modern feel */
+    @apply bg-gradient-to-r from-brand-500 to-brand-600 text-white font-semibold px-5 py-2.5 rounded-xl hover:from-brand-600 hover:to-brand-700 active:scale-95 transition-all duration-150 min-h-[44px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2;
+    box-shadow: 0 8px 30px -8px rgba(59, 130, 246, 0.22);
+  }
+
+  .gege-btn-accent {
+    @apply bg-highlight-500 text-white font-semibold px-5 py-2.5 rounded-xl hover:bg-highlight-600 active:scale-95 transition-all duration-150 min-h-[44px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-highlight-400 focus-visible:ring-offset-2 dark:focus-visible:ring-highlight-300;
+  }
+
+  .gege-btn-ghost {
+    @apply bg-transparent text-brand-700 font-medium px-5 py-2.5 rounded-xl hover:bg-brand-50 active:scale-95 transition-all duration-150 min-h-[44px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 dark:text-brand-100 dark:hover:bg-brand-900/30;
+  }
+
+  .gege-btn-success {
+    @apply bg-success-600 text-white font-semibold px-5 py-2.5 rounded-xl hover:bg-success-700 active:scale-95 transition-all duration-150 min-h-[44px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-success-400 focus-visible:ring-offset-2;
+  }
+
+  .gege-btn-danger {
+    @apply bg-danger-600 text-white font-semibold px-5 py-2.5 rounded-xl hover:bg-danger-700 active:scale-95 transition-all duration-150 min-h-[44px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-danger-400 focus-visible:ring-offset-2;
+  }
+
+  .gege-btn-warning {
+    @apply bg-warning-600 text-white font-semibold px-5 py-2.5 rounded-xl hover:bg-warning-700 active:scale-95 transition-all duration-150 min-h-[44px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-warning-400 focus-visible:ring-offset-2;
+  }
+
+  .gege-btn-small {
+    @apply px-3 py-1.5 rounded-lg text-sm min-h-[36px];
+  }
+
+  /* === New Button Variants === */
+  .gege-btn-outline {
+    @apply bg-transparent border-2 border-brand-900 text-brand-900 font-semibold px-5 py-2.5 rounded-xl hover:bg-brand-900 hover:text-white active:scale-95 transition-all duration-150 min-h-[44px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+  }
+
+  .gege-btn-gradient {
+    @apply bg-gradient-to-r from-brand-500 to-brand-600 text-white font-semibold px-5 py-2.5 rounded-xl hover:from-brand-600 hover:to-brand-700 active:scale-95 transition-all duration-150 min-h-[44px] flex items-center justify-center shadow-brand-lg focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2;
+  }
+
+  .gege-btn-orange-gradient {
+    @apply bg-gradient-to-r from-highlight-500 to-highlight-600 text-white font-semibold px-5 py-2.5 rounded-xl hover:from-highlight-600 hover:to-highlight-700 active:scale-95 transition-all duration-150 min-h-[44px] flex items-center justify-center shadow-highlight-lg focus-visible:ring-2 focus-visible:ring-highlight-400 focus-visible:ring-offset-2;
+  }
+
+  .gege-btn-mixed-gradient {
+    @apply bg-gradient-to-r from-brand-500 via-highlight-500 to-brand-600 text-white font-semibold px-5 py-2.5 rounded-xl hover:shadow-glow-brand active:scale-95 transition-all duration-150 min-h-[44px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2;
+  }
+
+  .gege-btn-icon {
+    @apply p-2.5 rounded-xl bg-muted text-heading hover:bg-brand-100 hover:text-brand-900 transition-all duration-150 flex items-center justify-center focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+  }
+
+  .gege-btn-icon-primary {
+    @apply p-2.5 rounded-xl bg-brand-900 text-white hover:bg-brand-950 transition-all duration-150 flex items-center justify-center shadow-brand-lg focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
+  }
+
+  .gege-btn-icon-accent {
+    @apply p-2.5 rounded-xl bg-highlight-500 text-white hover:bg-highlight-600 transition-all duration-150 flex items-center justify-center shadow-highlight-lg focus-visible:ring-2 focus-visible:ring-highlight-400 focus-visible:ring-offset-2;
+  }
+
+  /* === Badge Variants === */
+  .verified-badge {
+    @apply inline-flex items-center gap-1 bg-brand-100 text-brand-900 text-xs font-semibold px-2 py-0.5 rounded-full dark:bg-brand-900/30 dark:text-brand-100;
+  }
+
+  .verified-badge-small {
+    @apply inline-flex items-center gap-0.5 bg-brand-100 text-brand-900 text-[10px] font-semibold px-1.5 py-0.5 rounded-full dark:bg-brand-900/30 dark:text-brand-100;
+  }
+
+  .circle-tag {
+    @apply inline-flex items-center gap-1 bg-highlight-100 text-highlight-700 text-xs font-semibold px-2.5 py-1 rounded-full dark:bg-highlight-900/30 dark:text-highlight-200;
+  }
+
+  .badge-success {
+    @apply inline-flex items-center gap-1 bg-success-100 text-success-700 text-xs font-semibold px-2 py-0.5 rounded-full dark:bg-success-900/30 dark:text-success-200;
+  }
+
+  .badge-danger {
+    @apply inline-flex items-center gap-1 bg-danger-100 text-danger-700 text-xs font-semibold px-2 py-0.5 rounded-full dark:bg-danger-900/30 dark:text-danger-200;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center gap-1 bg-warning-100 text-warning-700 text-xs font-semibold px-2 py-0.5 rounded-full dark:bg-warning-900/30 dark:text-warning-200;
+  }
+
+  .badge-info {
+    @apply inline-flex items-center gap-1 bg-info-100 text-info-700 text-xs font-semibold px-2 py-0.5 rounded-full dark:bg-info-900/30 dark:text-info-200;
+  }
+
+  /* === New Badge Styles === */
+  .badge-brand {
+    @apply inline-flex items-center gap-1 bg-brand-500/10 text-brand-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-brand-500/20 dark:bg-brand-500/20 dark:text-brand-300;
+  }
+
+  .badge-highlight {
+    @apply inline-flex items-center gap-1 bg-highlight-500/10 text-highlight-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-highlight-500/20 dark:bg-highlight-500/20 dark:text-highlight-300;
+  }
+
+  .badge-gradient {
+    @apply inline-flex items-center gap-1 bg-gradient-to-r from-brand-500 to-highlight-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+
+  /* === Typography === */
+  .section-title {
+    @apply text-xl font-bold text-heading leading-tight dark:text-brand-50;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold text-heading dark:text-brand-50;
+  }
+
+  .subtitle {
+    @apply text-sm text-muted-foreground dark:text-muted-foreground;
+  }
+
+  .bn-label {
+    @apply text-xs text-muted-foreground font-medium dark:text-muted-foreground;
+  }
+
+  /* === Status Indicator Dot === */
+  .status-dot {
+    @apply w-1.5 h-1.5 rounded-full bg-highlight-500;
+  }
+
+  .status-dot-success {
+    @apply w-1.5 h-1.5 rounded-full bg-success-600;
+  }
+
+  .status-dot-danger {
+    @apply w-1.5 h-1.5 rounded-full bg-danger-600;
+  }
+
+  .status-dot-warning {
+    @apply w-1.5 h-1.5 rounded-full bg-warning-600;
+  }
+
+  /* === Input States === */
+  .gege-input {
+    @apply border border-border rounded-lg px-3 py-2 text-sm bg-white text-foreground placeholder-muted-foreground hover:border-brand-300 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition-colors duration-150 dark:bg-card dark:hover:border-brand-700 dark:focus:border-brand-400;
+  }
+
+  .gege-input-error {
+    @apply border-danger-500 focus:border-danger-600 focus:ring-danger-500/20;
+  }
+
+  .gege-input-success {
+    @apply border-success-500 focus:border-success-600 focus:ring-success-500/20;
+  }
+
+  /* === Content Containers === */
+  .gege-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .gege-section {
+    @apply py-8 sm:py-12 md:py-16;
+  }
+
+  /* === Dividers === */
+  .gege-divider {
+    @apply h-px bg-border dark:bg-border;
+  }
+
+  /* === Text Utilities === */
+  .text-muted {
+    @apply text-muted-foreground;
+  }
+
+  .text-emphasis {
+    @apply text-foreground font-semibold;
+  }
+
+  .text-subtle {
+    @apply text-muted-foreground text-sm;
+  }
+}
+
+@layer utilities {
+  .mobile-safe-bottom {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+
+  /* === Logo-Matching Gradient System === */
+  .gradient-hero {
+    background: linear-gradient(135deg, hsl(var(--brand-dark)) 0%, hsl(var(--brand)) 40%, hsl(var(--brand-light)) 70%, hsl(var(--accent)) 100%);
+  }
+
+  .gradient-card {
+    background: linear-gradient(135deg, hsl(var(--brand)) 0%, hsl(var(--brand-light)) 100%);
+  }
+
+  .gradient-accent {
+    background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--accent-dark)) 100%);
+  }
+
+  .gradient-mesh {
+    background: linear-gradient(135deg, hsl(var(--brand)) 0%, hsl(var(--brand-light)) 50%, hsl(var(--accent)) 100%);
+  }
+
+  /* === Enhanced Logo-Matching Gradients === */
+  .gradient-brand-primary {
+    background: linear-gradient(135deg, hsl(var(--brand)) 0%, hsl(var(--brand-light)) 50%, hsl(var(--info)) 100%);
+  }
+
+  .gradient-brand-warm {
+    background: linear-gradient(135deg, hsl(var(--brand)) 0%, hsl(var(--accent)) 100%);
+  }
+
+  .gradient-brand-cool {
+    background: linear-gradient(135deg, hsl(var(--brand)) 0%, hsl(var(--info)) 100%);
+  }
+
+  .gradient-highlight-primary {
+    background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--accent-light)) 50%, hsl(var(--accent-muted)) 100%);
+  }
+
+  .gradient-highlight-warm {
+    background: linear-gradient(135deg, hsl(var(--accent-dark)) 0%, hsl(var(--accent)) 100%);
+  }
+
+  /* === Mesh Gradient Backgrounds === */
+  .bg-mesh-brand {
+    background-color: hsl(var(--brand));
+    background-image:
+      radial-gradient(at 40% 20%, hsl(var(--brand-light)) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, hsl(var(--accent)) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, hsl(var(--brand-light)) 0px, transparent 50%),
+      radial-gradient(at 80% 50%, hsl(var(--accent-light)) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsl(var(--brand)) 0px, transparent 50%);
+  }
+
+  .bg-mesh-warm {
+    background-color: hsl(var(--accent-muted));
+    background-image:
+      radial-gradient(at 40% 20%, hsl(var(--accent)) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, hsl(var(--accent-light)) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, hsl(var(--accent-muted)) 0px, transparent 50%);
+  }
+
+  /* === Animated Gradients === */
+  .gradient-animate-slow {
+    background: linear-gradient(-45deg, hsl(var(--brand)), hsl(var(--brand-light)), hsl(var(--accent)), hsl(var(--accent-dark)));
+    background-size: 400% 400%;
+    animation: gradient-slow 15s ease infinite;
+  }
+
+  .gradient-animate-medium {
+    background: linear-gradient(-45deg, hsl(var(--brand)), hsl(var(--brand-light)), hsl(var(--accent)), hsl(var(--accent-light)));
+    background-size: 400% 400%;
+    animation: gradient-medium 10s ease infinite;
+  }
+
+  @keyframes gradient-slow {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @keyframes gradient-medium {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* === Glass Morphism === */
+  .glass-brand {
+    background: hsl(var(--brand) / 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glass-highlight {
+    background: hsl(var(--accent) / 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .glass-dark {
+    background: hsl(var(--brand) / 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* === Text Gradients === */
+  .text-gradient-brand {
+    background: linear-gradient(135deg, hsl(var(--brand)) 0%, hsl(var(--brand-light)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-highlight {
+    background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--accent-dark)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-mixed {
+    background: linear-gradient(135deg, hsl(var(--brand)) 0%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* === Border Gradients === */
+  .border-gradient-brand {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+      linear-gradient(135deg, hsl(var(--brand)), hsl(var(--brand-light))) border-box;
+  }
+
+  .border-gradient-highlight {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+      linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-light))) border-box;
+  }
+
+  .border-gradient-mixed {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+      linear-gradient(135deg, hsl(var(--brand)), hsl(var(--accent))) border-box;
+  }
+
+  /* === Shadow Enhancements === */
+  .shadow-brand-lg {
+    box-shadow: 0 10px 40px -10px rgba(26, 58, 122, 0.5);
+  }
+
+  .shadow-highlight-lg {
+    box-shadow: 0 10px 40px -10px rgba(249, 115, 22, 0.5);
+  }
+
+  .shadow-card-hover {
+    box-shadow: 0 20px 40px -20px rgba(26, 58, 122, 0.3);
+  }
+
+  .shadow-glow-brand {
+    box-shadow: 0 0 40px rgba(26, 58, 122, 0.3);
+  }
+
+  .shadow-glow-highlight {
+    box-shadow: 0 0 40px rgba(249, 115, 22, 0.3);
+  }
+
+  /* === Animation Utilities === */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-slow {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  .animate-shine {
+    background: linear-gradient(110deg,
+        transparent 0%,
+        transparent 35%,
+        rgba(255, 255, 255, 0.3) 45%,
+        rgba(255, 255, 255, 0.5) 50%,
+        rgba(255, 255, 255, 0.3) 55%,
+        transparent 65%,
+        transparent 100%);
+    background-size: 200% 100%;
+    animation: shine 3s ease-in-out infinite;
+  }
+
+  @keyframes shine {
+    0% {
+      background-position: 200% 0;
+    }
+
+    100% {
+      background-position: -200% 0;
+    }
+  }
+
+  /* === Hover Effects === */
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px rgba(26, 58, 122, 0.4);
+  }
+
+  .hover-scale {
+    transition: transform 0.2s ease;
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.02);
+  }
+
+  .hover-glow-brand:hover {
+    box-shadow: 0 0 30px rgba(26, 58, 122, 0.4);
+  }
+
+  .hover-glow-highlight:hover {
+    box-shadow: 0 0 30px rgba(249, 115, 22, 0.4);
+  }
+
+  /* === Focus States === */
+  .focus-ring-brand {
+    outline: none;
+    -webkit-focus-ring-color: auto;
+  }
+
+  .focus-ring-highlight {
+    outline: none;
+    -webkit-focus-ring-color: auto;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* === Custom Scrollbar === */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--brand) / 0.25);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--brand) / 0.4);
+}
+
+/* === Smooth Page Transitions === */
+.page-enter {
+  animation: fadeSlideUp 0.25s ease-out;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === Focus Visible Improvements === */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+/* === Selection Color === */
+::selection {
+  background-color: hsl(var(--accent-muted));
+  color: hsl(var(--brand));
+}
